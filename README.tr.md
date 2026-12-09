@@ -9,6 +9,8 @@ kullandığın teknolojiye göre uyarlar.
 
 🇬🇧 [English README](README.md)
 
+![security-25 demo uygulamadaki açıkları bulup düzeltiyor](assets/demo.gif)
+
 ## Ne yapar?
 
 1. **Keşif:** teknoloji yığını, rotalar, kimlik doğrulama, yüklemeler, ödemeler
@@ -46,7 +48,8 @@ Projeni aç ve şunu söyle: **"Güvenliği sağla"**, **"25 maddeyi uygula"** y
 ## Demo
 
 [`demo/`](demo) klasöründe **kasıtlı olarak 18 açık bırakılmış** küçük bir Express
-mağazası var. Skill'i onun üzerinde dene. ⚠️ Demo'yu asla yayına alma.
+mağazası var. Skill'i onun üzerinde dene. Denetim sonrası hali
+[`examples/demo-hardened/`](examples/demo-hardened) klasöründe: 20 düzeltme, 13 güvenlik testi ve rapor. ⚠️ Demo'yu asla yayına alma.
 
 ## Uyarı
 

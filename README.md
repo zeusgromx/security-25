@@ -11,6 +11,10 @@ what it finds, tests the fixes and writes a report**, adapting each check to you
 
 🇹🇷 [Türkçe README](README.tr.md)
 
+![security-25 finding and fixing holes in the demo app](assets/demo.gif)
+
+<sub>Condensed replay of a real run on [`demo/`](demo): attacks before, the audit, the same attacks after. Full result: [`examples/demo-hardened/`](examples/demo-hardened) and its [security report](examples/demo-hardened/SECURITY-REPORT.md).</sub>
+
 ---
 
 ## What it does
@@ -94,6 +98,10 @@ See [`demo/EXPECTED-FINDINGS.md`](demo/EXPECTED-FINDINGS.md).
 cd demo && npm install && npm start
 # then ask your agent: "Run the 25-point security audit on this project"
 ```
+
+After the audit it looks like [`examples/demo-hardened/`](examples/demo-hardened):
+20 fixes, 13 passing security tests (`npm test`) and a
+[`SECURITY-REPORT.md`](examples/demo-hardened/SECURITY-REPORT.md).
 
 ⚠️ Never deploy the demo.
 
