@@ -1,0 +1,10 @@
+{
+  "name": "guvenlik-25",
+  "version": "0.1.0",
+  "description": "Web projeleri için 25 maddelik güvenlik denetimi: ajan bulur, doğrular, düzeltir, sınar ve raporlar.",
+  "author": { "name": "zeusgromx" },
+  "homepage": "https://github.com/zeusgromx/security-25",
+  "repository": "https://github.com/zeusgromx/security-25",
+  "license": "MIT",
+  "keywords": ["guvenlik", "security", "audit", "skill", "turkce"]
+}

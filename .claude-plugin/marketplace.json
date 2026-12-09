@@ -1,0 +1,19 @@
+{
+  "name": "security-25",
+  "owner": { "name": "zeusgromx" },
+  "metadata": {
+    "description": "A 25-point security audit & hardening skill for AI coding agents."
+  },
+  "plugins": [
+    {
+      "name": "security-25",
+      "source": "./plugins/security-25",
+      "description": "25-point security audit & hardening: finds, fixes, tests and reports (English)."
+    },
+    {
+      "name": "guvenlik-25",
+      "source": "./plugins/guvenlik-25",
+      "description": "25 maddelik güvenlik denetimi ve sertleştirme (Türkçe)."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "security-25",
+  "version": "0.1.0",
+  "description": "25-point security audit & hardening for web projects: the agent finds, verifies, fixes, tests and reports.",
+  "author": { "name": "zeusgromx" },
+  "homepage": "https://github.com/zeusgromx/security-25",
+  "repository": "https://github.com/zeusgromx/security-25",
+  "license": "MIT",
+  "keywords": ["security", "audit", "owasp", "hardening", "skill"]
+}
