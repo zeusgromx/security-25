@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🔒 Found a vulnerability in this repo's own code?
+    url: https://github.com/zeusgromx/security-25/security/advisories/new
+    about: Please report it privately instead of opening a public issue.

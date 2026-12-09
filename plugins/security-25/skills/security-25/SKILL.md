@@ -67,10 +67,13 @@ I answer and write the report in the user's language.
    deletion are logged; logs visible to admins only; alert above a threshold.
 9. **Lock down admin routes** — every route has auth + authorization (policy/permission);
    no IDOR (users can't access others' records by changing an ID); no privilege
-   escalation when assigning roles; re-confirm password for dangerous actions;
-   optional IP allow-list.
+   escalation when assigning roles (users can't edit their own `is_admin`/`role`);
+   server actions and API routes re-check auth themselves (middleware alone is not
+   enough; never trust a role from a cookie/header the client sets); no filtering of
+   other users' data in the browser; re-confirm password for dangerous actions.
 10. **Parameterized queries** — no user input concatenated into SQL (`raw`, `whereRaw`,
-    `orderByRaw`, template-string queries); sort columns allow-listed.
+    `orderByRaw`, template-string queries, Supabase/PostgREST `.or()`/`.filter()`
+    strings); sort columns allow-listed.
 11. **Check environment variables** — `.env` not in git; `.env.example` contains no real
     values; production values correct (debug off, correct URL, app key set, log level,
     DB user, secure session cookie); a missing variable fails safe.

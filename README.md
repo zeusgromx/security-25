@@ -9,7 +9,7 @@ what it finds, tests the fixes and writes a report**, adapting each check to you
 > Built for vibe-coded apps, side projects and MVPs: the ones that go live with
 > `CORS: *`, a hard-coded API key and an admin route anyone can open.
 
-🇹🇷 [Türkçe README](README.tr.md)
+**English** · [Türkçe](README.tr.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md) · [Português](README.pt-BR.md)
 
 ![security-25 finding and fixing holes in the demo app](assets/demo.gif)
 
@@ -30,7 +30,7 @@ Agent: 1. Discover  → stack, routes, auth, uploads, payments
 ```
 
 It **never** commits, deploys, revokes keys or rewrites git history without asking you,
-and never prints your `.env` values.
+and never prints your `.env` values. It answers and writes the report in your language.
 
 ## The 25 checks
 
@@ -52,7 +52,7 @@ and never prints your `.env` values.
 
 Full details for each check: [`SKILL.md`](plugins/security-25/skills/security-25/SKILL.md).
 
-Works with Laravel, Node/Express, Next.js, Django, Rails, Go, Supabase, Firebase and more.
+Works with Next.js, Supabase, Firebase, Node/Express, Laravel, Django, Rails, Go and more.
 
 ## Install
 
@@ -66,8 +66,6 @@ Works with Laravel, Node/Express, Next.js, Django, Rails, Go, Supabase, Firebase
 Turkish version: `/plugin install guvenlik-25@security-25`
 
 ### Claude Code (manual)
-
-Copy the skill folder into your skills directory:
 
 ```bash
 git clone https://github.com/zeusgromx/security-25
@@ -88,22 +86,58 @@ Open your project and say:
 - "Run the 25-point security audit"
 - "Is this project safe to deploy?"
 
-## Try it on the vulnerable demo
+## GitHub Action: audit every pull request
 
-[`demo/`](demo) is a tiny Express shop with **18 security holes planted on purpose**
-(SQL injection, IDOR, stored XSS, MD5 passwords, client-side prices, open uploads…).
-See [`demo/EXPECTED-FINDINGS.md`](demo/EXPECTED-FINDINGS.md).
+Run the skill on each PR in **read-only** mode and get the findings as a PR comment.
+It never edits your code in CI.
+
+```yaml
+# .github/workflows/security-25.yml
+name: security-25
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: zeusgromx/security-25@v0
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # scope: full        # whole repo instead of changed files
+          # language: Español  # language of the comment
+```
+
+Inputs: `anthropic_api_key` or `claude_code_oauth_token`, `scope` (`changed` | `full`),
+`language`, `claude_args`. Built on
+[`anthropics/claude-code-action`](https://github.com/anthropics/claude-code-action), so it
+also needs the Claude GitHub App installed on the repository. Full example:
+[`examples/github-action/`](examples/github-action/security-25.yml).
+
+## Try it on the vulnerable demos
+
+| Demo | Stack | Planted holes |
+|------|-------|---------------|
+| [`demo/`](demo) | Node + Express + SQLite | 18: SQL injection, IDOR, stored XSS, MD5 passwords, client-side prices, open uploads… ([list](demo/EXPECTED-FINDINGS.md)) |
+| [`demo-nextjs-supabase/`](demo-nextjs-supabase) | Next.js 16 + Supabase | 17: service-role key in the browser, RLS off, `is_admin` self-escalation, unprotected server actions, PostgREST filter injection… ([list](demo-nextjs-supabase/EXPECTED-FINDINGS.md)) |
 
 ```bash
 cd demo && npm install && npm start
 # then ask your agent: "Run the 25-point security audit on this project"
 ```
 
-After the audit it looks like [`examples/demo-hardened/`](examples/demo-hardened):
-20 fixes, 13 passing security tests (`npm test`) and a
-[`SECURITY-REPORT.md`](examples/demo-hardened/SECURITY-REPORT.md).
+After the audit, the Express demo looks like
+[`examples/demo-hardened/`](examples/demo-hardened): 20 fixes, 13 passing security tests
+(`npm test`) and a [`SECURITY-REPORT.md`](examples/demo-hardened/SECURITY-REPORT.md).
 
-⚠️ Never deploy the demo.
+⚠️ Never deploy the demos.
 
 ## Disclaimer
 
@@ -113,7 +147,8 @@ professional penetration test. Review every change it makes.
 ## Contributing
 
 New checks, stack-specific hints, translations and demo apps for other stacks are
-very welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+very welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[good first issues](https://github.com/zeusgromx/security-25/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
 
 ## License
 

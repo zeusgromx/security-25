@@ -1,0 +1,29 @@
+name: 🐛 Something went wrong
+description: The skill missed a real issue, "fixed" a false positive, broke something, or did something it shouldn't.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: what
+    attributes:
+      label: What happened?
+      options:
+        - Missed a real vulnerability
+        - Flagged or "fixed" something that wasn't a problem
+        - A fix broke my app
+        - Did something without asking (commit, deploy, key, history)
+        - Install / plugin problem
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Stack, what you asked, what the agent did, what you expected. Never paste real secrets.
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      placeholder: "Claude Code 2.1.x / Cursor / Codex ..."

@@ -40,10 +40,12 @@ Aşağıdaki "Laravel" notları örnektir, başka yığında karşılığını b
 1. **Sağlam kimlik doğrulama** — güçlü şifre kuralı, 2FA (mümkünse zorunlu), pasif
    kullanıcı her istekte reddedilir, hesap numaralandırma yok (aynı hata mesajı),
    oturum açınca session regenerate, "beni hatırla" güvenli.
-2. **API anahtarlarını gizle** — kodda/JS'de/public'te gömülü anahtar yok; DB'deki
+2. **API anahtarlarını gizle** — kodda/JS'de/public'te gömülü anahtar yok
+   (`NEXT_PUBLIC_`/`VITE_` önekli gizli anahtar, özellikle Supabase service-role yok); DB'deki
    anahtarlar şifreli (Laravel: `encrypted` cast); formlara geri basılmaz (maskele);
    loglara yazılmaz; istemciye yalnızca gerçekten herkese açık anahtar gider.
 3. **Veritabanını güvenli hale getir** — root değil, yalnızca o DB'ye yetkili kullanıcı;
+   Supabase/Firebase'de her tabloda RLS/kurallar açık ve sahiplik kontrollü;
    DB dışarıya kapalı (127.0.0.1/özel ağ); strict mode; hassas sütunlar şifreli;
    yedekler şifreli ve web kökü dışında.
 4. **HTTPS'i zorunlu kıl** — production'da şema https'e zorlanır, HTTP→HTTPS
@@ -59,10 +61,12 @@ Aşağıdaki "Laravel" notları örnektir, başka yığında karşılığını b
    403'ler, rol/şifre/ayar değişikliği, yedek indirme/geri yükleme, dışa aktarma,
    kullanıcı silme kaydedilir; kayıtlar yalnızca yöneticiye açık; eşik aşımında uyarı.
 9. **Yönetim yollarına erişimi kısıtla** — her rota auth + yetki (policy/izin);
-   IDOR yok; rol atamada yetki yükseltme yok; tehlikeli işlemlerde şifre onayı;
-   gerekirse IP kısıtı.
-10. **Parametreli sorgular** — `DB::raw`/`whereRaw`/`orderByRaw` içinde kullanıcı
-    girdisi yok; sıralama sütunları beyaz listeli.
+   IDOR yok; rol atamada yetki yükseltme yok (kullanıcı kendi `is_admin`/`role`
+   alanını değiştiremez); server action ve API rotaları yetkiyi kendisi kontrol eder
+   (yalnızca middleware yetmez; istemcinin ayarladığı çerez/başlıktaki role güvenilmez);
+   başkalarının verisi tarayıcıda filtrelenmez; tehlikeli işlemlerde şifre onayı.
+10. **Parametreli sorgular** — `DB::raw`/`whereRaw`/`orderByRaw`, şablon dizeli sorgular
+    ve Supabase/PostgREST `.or()`/`.filter()` dizeleri içinde kullanıcı girdisi yok; sıralama sütunları beyaz listeli.
 11. **Ortam değişkenlerini kontrol et** — `.env` git'te yok; `.env.example` gerçek
     değer içermez; production değerleri doğru (APP_ENV, APP_DEBUG, APP_URL, APP_KEY,
     LOG_LEVEL, DB kullanıcısı, SESSION_SECURE_COOKIE); eksik değişkende uygulama

@@ -1,0 +1,34 @@
+name: 💡 Suggest a check or improvement
+description: A new check, a better hint for an existing one, or a stack we don't cover well.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change?
+      options:
+        - New check
+        - Improve an existing check (1-25)
+        - Stack-specific hint (framework, BaaS, hosting)
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: check
+    attributes:
+      label: Which check number, if any?
+      placeholder: "e.g. 13 (CORS)"
+  - type: textarea
+    id: problem
+    attributes:
+      label: What does the agent miss today?
+      description: A concrete example of a vulnerable pattern helps most.
+      placeholder: |
+        In Next.js server actions, the agent doesn't check that ...
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording for SKILL.md
+      description: Keep it short; agents read every word on every run.
