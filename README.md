@@ -56,6 +56,8 @@ Works with Next.js, Supabase, Firebase, Node/Express, Laravel, Django, Rails, Go
 
 ## Install
 
+> 🧰 Part of **[audit-skills](https://github.com/zeusgromx/audit-skills)**: security, performance, accessibility and privacy audits in one marketplace: `/plugin marketplace add zeusgromx/audit-skills`
+
 ### Claude Code (plugin)
 
 ```
